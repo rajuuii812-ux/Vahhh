@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HACKER SYSTEM ACCESS</title>
+  <style>
+    html, body {
+      margin:0;
+      padding:0;
+      background:black;
+      color:red;
+      font-family: 'Courier New', monospace;
+      height:100%;
+      overflow:hidden;
+    }
+    canvas {
+      position: fixed;
+      top:0;
+      left:0;
+      z-index: 0;
+    }
+    .centered {
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform: translate(-50%, -50%);
+      width:90%;
+      max-width:600px;
+      text-align:center;
+      z-index: 10;
+      padding:20px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 10px;
+    }
+    h1, h2, p {
+      color:red;
+      font-weight:bold;
+      text-shadow:0 0 8px red;
+      margin:10px 0;
+    }
+    h1.typing {
+      font-size:2em;
+      overflow:hidden;
+      white-space:nowrap;
+      border-right:2px solid red;
+      animation: typing 2.5s steps(30,end), blink-caret 0.75s step-end infinite;
+    }
+    @keyframes typing {
+      from { width:0 }
+      to { width:100% }
+    }
+    @keyframes blink-caret {
+      from, to { border-color: transparent }
+      50% { border-color: red }
+    }
+    input, button {
+      background: transparent;
+      border: 1px solid red;
+      color: red;
+      font-size:16px;
+      padding:10px;
+      margin-top:10px;
+      width:100%;
+      font-family: monospace;
+      border-radius:5px;
+      outline:none;
+    }
+    input:focus {
+      background: #220000;
+    }
+    button {
+      cursor:pointer;
+      font-weight:bold;
+    }
+    button:hover {
+      background:red;
+      color:black;
+    }
+    #login, #formPage {
+      display: none;
+    }
+    .owner {
+      position: fixed;
+      bottom:10px;
+      width:100%;
+      text-align:center;
+      font-size:16px;
+      color:red;
+      font-weight:bold;
+      z-index:20;
+    }
+    #reportBtn {
+      margin-top:15px;
+      background:black;
+      color:red;
+      border:2px solid red;
+      font-size:16px;
+      padding:12px;
+      border-radius:8px;
+      width:100%;
+      font-weight:bold;
+      box-shadow:0 0 10px red;
+      text-transform:uppercase;
+    }
+    #reportBtn:hover {
+      background:red;
+      color:black;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+
+  <div id="intro" class="centered">
+    <h1 class="typing">🔥 SYSTEM HACKER ACTIVATED 🔥</h1>
+    <p>Initializing secure terminal...</p>
+  </div>
+
+  <div id="login" class="centered">
+    <h2>🔐 SYSTEM LOGIN</h2>
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="checkLogin()">ACCESS</button>
+    <p id="loginMsg"></p>
+  </div>
+
+  <div id="formPage" class="centered">
+    <h2>⚠️ WHATSAPP BLOCK MESSAGE GENERATOR</h2>
+    <input type="text" id="name" placeholder="Your Name" />
+    <input type="text" id="number" placeholder="Indian Number +91XXXXXXXXXX" />
+    <button onclick="copyForm()">📋 Copy Name & Number</button>
+    <button onclick="generateBlockMessage()">📛 Generate & Copy Block Message</button>
+    <button id="reportBtn" onclick="reportNumber()">🚨 REPORT ON WHATSAPP</button>
+  </div>
+
+  <div class="owner">OWNER: SYSTEM HACKER</div>
+
+  <script>
+    // Debug:
+    console.log("Script started");
+
+    // Matrix effect
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    let cols = Math.floor(width / 20);
+    let drops = Array(cols).fill(1);
+    const chars = "01";
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(0,0,0,0.05)";
+      ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = "red";
+      ctx.font = "18px monospace";
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars.charAt(Math.floor(Math.random() * chars.length));
+        ctx.fillText(text, i * 20, drops[i] * 20);
+        if (drops[i] * 20 > height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    setInterval(drawMatrix, 35);
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      cols = Math.floor(width / 20);
+      drops = Array(cols).fill(1);
+    });
+
+    const introEl = document.getElementById("intro");
+    const loginEl = document.getElementById("login");
+    const formPageEl = document.getElementById("formPage");
+    const loginMsg = document.getElementById("loginMsg");
+
+    console.log("Setting timeout for intro → login");
+
+    setTimeout(() => {
+      console.log("Timeout done: switching to login");
+      introEl.style.display = "none";
+      loginEl.style.display = "block";
+    }, 3000);
+
+    function checkLogin() {
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      console.log("Login attempt:", user, pass);
+      if (user === "SYSTEM HACKER" && pass === "25802580") {
+        console.log("Login success");
+        loginEl.style.display = "none";
+        formPageEl.style.display = "block";
+      } else {
+        console.log("Login failed");
+        loginMsg.innerText = "❌ ACCESS DENIED!";
+        loginMsg.style.color = "red";
+      }
+    }
+
+    function copyForm() {
+      const name = document.getElementById("name").value.trim();
+      const number = document.getElementById("number").value.trim();
+      if (!name || !number) {
+        alert("⚠️ Fill in both fields!");
+        return;
+      }
+      const text = `Name: ${name}\nNumber: ${number}`;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("✅ Copied!");
+      });
+    }
+
+    function generateBlockMessage() {
+      const name = document.getElementById("name").value.trim();
+      const number = document.getElementById("number").value.trim();
+      if (!name || !number) {
+        alert("⚠️ Please enter name and number!");
+        return;
+      }
+      const msg = `My dear sir,\n\nPlease block this WhatsApp number immediately due to misuse or suspicious activity:\n\nName: ${name}\nNumber: ${number}\n\nThis is an urgent request.\n\nThank you.`;
+      navigator.clipboard.writeText(msg).then(() => {
+        alert("✅ Block message copied!");
+      });
+    }
+
+    function reportNumber() {
+      const number = document.getElementById("number").value.trim();
+      if (!number) {
+        alert("⚠️ Enter number first!");
+        return;
+      }
+      const msg = encodeURIComponent(`This number needs to be reported: ${number}`);
+      window.open(`https://wa.me/?text=${msg}`, "_blank");
+    }
+  </script>
+</body>
+</html>
